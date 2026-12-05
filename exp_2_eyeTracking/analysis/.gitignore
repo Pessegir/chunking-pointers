@@ -1,0 +1,15 @@
+# Generated outputs. Everything here rebuilds with
+#     addpath('analysis/pipeline'); run_subject('<ID>')
+# in about 40 seconds, so none of it belongs in git.
+#
+# results/ matters most: trials_sbj<ID>.mat carries the participant's age,
+# gender and handedness inside the saved config struct. Never commit it.
+results/
+figs/
+report/*.html
+
+# make_report writes the SAME content as .md and .html, and the .md was not
+# covered - REPORT_sbj51.md carries the participant's age exactly as report_sbj51.html does.
+# Tracked files are unaffected by this rule, so it does not retroactively remove
+# anything already committed.
+report/*.md

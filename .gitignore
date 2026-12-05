@@ -1,0 +1,95 @@
+# =====================================================================
+#  PARTICIPANT DATA - never version-controlled
+# =====================================================================
+# These folders hold per-participant records. SIandP.mat contains
+# SubjectInfo with Age, Gender and Handedness, and the EDF files contain
+# gaze data. Personal data does not belong in a repository, and a
+# repository is very hard to purge once something is committed to it.
+#
+# The folders themselves are kept (via .gitkeep) so a fresh clone has the
+# directory the code writes into; only their contents are ignored.
+# NOTE the **/ prefix. A pattern containing a slash anywhere except the end is
+# anchored to this file's directory, so `data_r0013/*` would only have matched a
+# folder at the repo root - not exp_2/data_r0013/. The directory itself is left
+# un-ignored so the .gitkeep negation can work; git cannot re-include a file
+# whose parent directory is excluded.
+**/data_r0012/*
+**/data_r0013/*
+!**/data_r0012/.gitkeep
+!**/data_r0013/.gitkeep
+*.edf
+
+# The 2026-08 pilot arrived as sbj_88/ at the REPOSITORY ROOT rather than under
+# data_r0013/, so none of the patterns above reached it - only its .edf files
+# were caught, while the .mat and .csv records with Age, Gender and Handedness
+# were left stageable. Match any subject folder wherever it lands.
+sbj_*/
+
+# =====================================================================
+#  Machine- and run-specific artifacts
+# =====================================================================
+# One display's pixel pitch and one seating distance. Copying these
+# between machines would silently mis-size every stimulus.
+screenCal_*.mat
+
+# Scratch handoff, rewritten by every learning-phase run. The
+# authoritative per-participant copy lives in the subject folder.
+ChunkColorSetSampleTemp.mat
+
+# =====================================================================
+#  Packaging / editor / OS
+# =====================================================================
+*.zip
+*.asv
+*.m~
+slprj/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================================================
+#  Reference code copied from another project
+# =====================================================================
+# ~7 MB of borrowed material, mostly VCS_*.jpg stimuli, kept locally for
+# reference while the eye-tracking code was written. Remove this line if
+# you would rather pin it alongside the experiment.
+anotherExp_with_eyeTracking/
+
+# The EDF-to-MATLAB reference pipeline from the attention/LTM study, ~245 MB.
+# It carries THAT study's participant data too (sbj77.mat is 162 MB), so it is
+# ignored for the same reason as our own.
+example_edf_to_mat/
+
+# =====================================================================
+#  Copyrighted material - never version-controlled
+# =====================================================================
+# Holmqvist et al. (2011), Eye Tracking: A Comprehensive Guide to Methods and
+# Measures (Oxford University Press), as a PDF and as a full-text conversion.
+# A commercial book, not project material. Notes derived from it that quote
+# briefly and cite section and page numbers are fine to commit, and
+# docs/NOTES_holmqvist_eyetracking.md and docs/METHODS_REVIEW_HOLMQVIST.md were
+# written that way deliberately.
+**/docs/Eye tracking*.pdf
+**/docs/Eye_tracking_guide.md
+
+# =====================================================================
+#  Local copies, caches and agent files
+# =====================================================================
+# onDrive/ is a deployment copy of the experiment for the lab machine's
+# shared drive; the canonical code is the tree it sits in.
+**/onDrive/
+__pycache__/
+*.py[cod]
+.claude/
+CLAUDE.md
+
+# =====================================================================
+#  Unpublished study material - kept locally, not in the public repo
+# =====================================================================
+# Design notes, results, pilot reports and data-quality logs stay private
+# until the study is published. Frozen code snapshots tied to particular
+# sessions are provenance for the lab, not for readers.
+**/docs/
+exp_2_eyeTracking/analysis/report/
+exp_2_eyeTracking_v5x/
+exp_2_eyeTracking_asRun_sbj88/
